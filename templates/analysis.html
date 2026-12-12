@@ -1,0 +1,380 @@
+{% extends "base.html" %}
+
+{% block title %}Weather Analysis{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Weather Analysis</h1>
+        <p class="page-description">
+            Detailed statistical analysis of temperature, humidity,
+            rainfall and wind conditions.
+        </p>
+    </div>
+</div>
+
+
+<!-- =========================
+     ANALYSIS STATISTICS
+========================= -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">🌡 Average Temperature</div>
+
+        <div class="stat-value">
+            {% if weather %}
+                {{ weather.avg_temperature }}°C
+            {% else %}
+                --
+            {% endif %}
+        </div>
+
+        <div class="stat-note">
+            Overall average
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-label">🔥 Maximum Temperature</div>
+
+        <div class="stat-value">
+            {% if weather %}
+                {{ weather.max_temperature }}°C
+            {% else %}
+                --
+            {% endif %}
+        </div>
+
+        <div class="stat-note">
+            Highest recorded
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-label">❄️ Minimum Temperature</div>
+
+        <div class="stat-value">
+            {% if weather %}
+                {{ weather.min_temperature }}°C
+            {% else %}
+                --
+            {% endif %}
+        </div>
+
+        <div class="stat-note">
+            Lowest recorded
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-label">💧 Average Humidity</div>
+
+        <div class="stat-value">
+            {% if weather %}
+                {{ weather.avg_humidity }}%
+            {% else %}
+                --
+            {% endif %}
+        </div>
+
+        <div class="stat-note">
+            Average moisture
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SECONDARY STATISTICS
+========================= -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">🌧 Total Rainfall</div>
+
+        <div class="stat-value">
+            {% if weather %}
+                {{ weather.total_rainfall }} mm
+            {% else %}
+                --
+            {% endif %}
+        </div>
+
+        <div class="stat-note">
+            Total precipitation
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-label">🌦 Average Rainfall</div>
+
+        <div class="stat-value">
+            {% if weather %}
+                {{ weather.avg_rainfall }} mm
+            {% else %}
+                --
+            {% endif %}
+        </div>
+
+        <div class="stat-note">
+            Average per record
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-label">💨 Average Wind</div>
+
+        <div class="stat-value">
+            {% if weather %}
+                {{ weather.avg_wind_speed }} km/h
+            {% else %}
+                --
+            {% endif %}
+        </div>
+
+        <div class="stat-note">
+            Average wind speed
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-label">💨 Maximum Wind</div>
+
+        <div class="stat-value">
+            {% if weather %}
+                {{ weather.max_wind_speed }} km/h
+            {% else %}
+                --
+            {% endif %}
+        </div>
+
+        <div class="stat-note">
+            Highest wind speed
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     CHART SECTION
+========================= -->
+
+<div class="section-header">
+
+    <div>
+        <div class="section-title">
+            Weather Data Visualization
+        </div>
+
+        <div class="section-subtitle">
+            Visual analysis of recorded weather conditions
+        </div>
+    </div>
+
+</div>
+
+
+<div class="chart-grid">
+
+
+    <!-- Temperature -->
+
+    <div class="chart-card">
+
+        <div class="chart-header">
+
+            <div>
+                <div class="chart-title">
+                    🌡 Temperature Trend
+                </div>
+
+                <div class="chart-description">
+                    Daily temperature variation
+                </div>
+            </div>
+
+        </div>
+
+        <div class="chart-container">
+            <canvas id="temperatureChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- Humidity -->
+
+    <div class="chart-card">
+
+        <div class="chart-header">
+
+            <div>
+                <div class="chart-title">
+                    💧 Humidity Trend
+                </div>
+
+                <div class="chart-description">
+                    Daily humidity variation
+                </div>
+            </div>
+
+        </div>
+
+        <div class="chart-container">
+            <canvas id="humidityChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- Rainfall -->
+
+    <div class="chart-card">
+
+        <div class="chart-header">
+
+            <div>
+                <div class="chart-title">
+                    🌧️ Rainfall Analysis
+                </div>
+
+                <div class="chart-description">
+                    Daily rainfall measurements
+                </div>
+            </div>
+
+        </div>
+
+        <div class="chart-container">
+            <canvas id="rainfallChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- Wind -->
+
+    <div class="chart-card">
+
+        <div class="chart-header">
+
+            <div>
+                <div class="chart-title">
+                    💨 Wind Speed Trend
+                </div>
+
+                <div class="chart-description">
+                    Daily wind speed variation
+                </div>
+            </div>
+
+        </div>
+
+        <div class="chart-container">
+            <canvas id="windChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     DATA OVERVIEW
+========================= -->
+
+<div class="section-header">
+
+    <div>
+        <div class="section-title">
+            Data Analysis Overview
+        </div>
+
+        <div class="section-subtitle">
+            Summary of the dataset used by the system
+        </div>
+    </div>
+
+</div>
+
+
+<div class="chart-card analysis-info">
+
+    <div class="chart-title">
+        📊 Weather Dataset
+    </div>
+
+    <p class="chart-description">
+        The system analyzes recorded weather observations
+        using Python, Pandas and statistical calculations.
+    </p>
+
+    <div class="analysis-overview-grid">
+
+        <div>
+            <span class="overview-label">
+                Records Analyzed
+            </span>
+
+            <strong class="overview-value">
+                {% if weather %}
+                    {{ weather.records }}
+                {% else %}
+                    0
+                {% endif %}
+            </strong>
+        </div>
+
+
+        <div>
+            <span class="overview-label">
+                Parameters
+            </span>
+
+            <strong class="overview-value">
+                4
+            </strong>
+        </div>
+
+
+        <div>
+            <span class="overview-label">
+                Data Source
+            </span>
+
+            <strong class="overview-value">
+                Weather CSV
+            </strong>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+    window.weatherChartData = {
+        dates: {{ chart_data.dates | default([]) | tojson }},
+        temperature: {{ chart_data.temperature | default([]) | tojson }},
+        humidity: {{ chart_data.humidity | default([]) | tojson }},
+        rainfall: {{ chart_data.rainfall | default([]) | tojson }},
+        wind_speed: {{ chart_data.wind_speed | default([]) | tojson }}
+    };
+</script>
+
+{% endblock %}
