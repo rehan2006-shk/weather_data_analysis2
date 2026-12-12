@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Weather Forecast{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Weather Forecast</h1>
+        <p class="page-description">
+            View upcoming weather conditions and forecast information.
+        </p>
+    </div>
+</div>
+
+<!-- Forecast Search -->
+<div class="forecast-search-card">
+
+    <div class="forecast-search-title">
+        <span>📍</span>
+        Search Location
+    </div>
+
+    <div class="forecast-search-box">
+        <input
+            type="text"
+            id="forecastCity"
+            placeholder="Enter city name..."
+        >
+
+        <button onclick="searchForecast()">
+            Search Forecast
+        </button>
+    </div>
+
+</div>
+
+
+<!-- Current Weather -->
+<div class="section-header">
+    <div>
+        <div class="section-title">Current Conditions</div>
+        <div class="section-subtitle">
+            Latest weather information for selected location
+        </div>
+    </div>
+</div>
+
+
+<div class="forecast-current-grid">
+
+    <div class="forecast-main-card">
+
+        <div class="forecast-location">
+            📍 <span id="locationName">Select a city</span>
+        </div>
+
+        <div class="forecast-main-content">
+
+            <div class="forecast-temperature">
+                <span id="currentTemperature">--</span>
+                <small>°C</small>
+            </div>
+
+            <div class="forecast-condition">
+                <div class="forecast-icon" id="weatherIcon">
+                    ☁️
+                </div>
+
+                <div id="weatherDescription">
+                    Search a city to view weather
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="forecast-info-card">
+
+        <div class="forecast-info-item">
+            <span>💧 Humidity</span>
+            <strong id="currentHumidity">--%</strong>
+        </div>
+
+        <div class="forecast-info-item">
+            <span>💨 Wind Speed</span>
+            <strong id="currentWind">-- km/h</strong>
+        </div>
+
+        <div class="forecast-info-item">
+            <span>🌧 Rainfall</span>
+            <strong id="currentRainfall">-- mm</strong>
+        </div>
+
+        <div class="forecast-info-item">
+            <span>🌡 Feels Like</span>
+            <strong id="feelsLike">--°C</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Forecast Days -->
+
+<div class="section-header">
+    <div>
+        <div class="section-title">Upcoming Forecast</div>
+        <div class="section-subtitle">
+            Weather conditions for the coming days
+        </div>
+    </div>
+</div>
+
+
+<div class="forecast-days">
+
+    <div class="forecast-day-card">
+        <div class="forecast-day">Today</div>
+        <div class="forecast-day-icon">☀️</div>
+        <div class="forecast-day-temp">--°C</div>
+        <div class="forecast-day-condition">Waiting for data</div>
+    </div>
+
+    <div class="forecast-day-card">
+        <div class="forecast-day">Tomorrow</div>
+        <div class="forecast-day-icon">🌤️</div>
+        <div class="forecast-day-temp">--°C</div>
+        <div class="forecast-day-condition">Waiting for data</div>
+    </div>
+
+    <div class="forecast-day-card">
+        <div class="forecast-day">Day 3</div>
+        <div class="forecast-day-icon">☁️</div>
+        <div class="forecast-day-temp">--°C</div>
+        <div class="forecast-day-condition">Waiting for data</div>
+    </div>
+
+    <div class="forecast-day-card">
+        <div class="forecast-day">Day 4</div>
+        <div class="forecast-day-icon">🌧️</div>
+        <div class="forecast-day-temp">--°C</div>
+        <div class="forecast-day-condition">Waiting for data</div>
+    </div>
+
+    <div class="forecast-day-card">
+        <div class="forecast-day">Day 5</div>
+        <div class="forecast-day-icon">🌤️</div>
+        <div class="forecast-day-temp">--°C</div>
+        <div class="forecast-day-condition">Waiting for data</div>
+    </div>
+
+</div>
+
+
+<!-- Forecast Chart -->
+
+<div class="section-header">
+    <div>
+        <div class="section-title">Temperature Forecast</div>
+        <div class="section-subtitle">
+            Expected temperature variation
+        </div>
+    </div>
+</div>
+
+<div class="chart-card">
+
+    <div class="chart-container forecast-chart">
+        <canvas id="forecastChart"></canvas>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+function searchForecast() {
+
+    const city = document.getElementById("forecastCity").value.trim();
+
+    if (!city) {
+        alert("Please enter a city name.");
+        return;
+    }
+
+    console.log("Forecast search:", city);
+
+    /*
+       API connection will be added in the next step.
+    */
+
+}
+
+</script>
+
+{% endblock %}
