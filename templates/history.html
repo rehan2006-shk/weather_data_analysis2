@@ -1,0 +1,482 @@
+{% extends "base.html" %}
+
+{% block title %}Historical Data{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Historical Data</h1>
+        <p class="page-description">
+            Explore recorded weather data and analyze historical conditions.
+        </p>
+    </div>
+
+    <div class="history-header-actions">
+        <button class="btn btn-primary" onclick="downloadCSV()">
+            ↓ Download CSV
+        </button>
+    </div>
+</div>
+
+
+<!-- SUMMARY CARDS -->
+<div class="history-summary-grid">
+
+    <div class="history-summary-card">
+        <div class="history-summary-icon">▣</div>
+        <div>
+            <div class="history-summary-label">Total Records</div>
+            <div class="history-summary-value">
+                {{ records|length }}
+            </div>
+        </div>
+    </div>
+
+    <div class="history-summary-card">
+        <div class="history-summary-icon">🌡</div>
+        <div>
+            <div class="history-summary-label">Temperature Data</div>
+            <div class="history-summary-value">Available</div>
+        </div>
+    </div>
+
+    <div class="history-summary-card">
+        <div class="history-summary-icon">💧</div>
+        <div>
+            <div class="history-summary-label">Humidity Data</div>
+            <div class="history-summary-value">Available</div>
+        </div>
+    </div>
+
+    <div class="history-summary-card">
+        <div class="history-summary-icon">🌧</div>
+        <div>
+            <div class="history-summary-label">Rainfall Data</div>
+            <div class="history-summary-value">Available</div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- FILTER SECTION -->
+<div class="section-header history-section-header">
+    <div>
+        <div class="section-title">Weather Records</div>
+        <div class="section-subtitle">
+            Historical weather measurements stored in the dataset
+        </div>
+    </div>
+</div>
+
+
+<div class="history-control-card">
+
+    <div class="history-search">
+        <span>⌕</span>
+        <input
+            type="text"
+            id="historySearch"
+            placeholder="Search by date..."
+            onkeyup="filterHistory()"
+        >
+    </div>
+
+    <div class="history-filter">
+        <label for="temperatureFilter">Temperature</label>
+
+        <select id="temperatureFilter" onchange="filterHistory()">
+            <option value="all">All</option>
+            <option value="high">High (≥ 35°C)</option>
+            <option value="medium">Medium (30–34°C)</option>
+            <option value="low">Low (&lt; 30°C)</option>
+        </select>
+    </div>
+
+    <button class="history-reset-btn" onclick="resetHistoryFilter()">
+        Reset
+    </button>
+
+</div>
+
+
+<!-- DATA TABLE -->
+<div class="history-table-card">
+
+    <div class="history-table-top">
+
+        <div>
+            <h2>Historical Weather Records</h2>
+            <p>Daily weather observations</p>
+        </div>
+
+        <div class="record-counter">
+            <span id="visibleRecords">{{ records|length }}</span>
+            records
+        </div>
+
+    </div>
+
+
+    {% if records %}
+
+    <div class="table-container">
+
+        <table class="weather-table" id="historyTable">
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Temperature</th>
+                    <th>Humidity</th>
+                    <th>Rainfall</th>
+                    <th>Wind Speed</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr
+                    data-temperature="{{ record.temperature }}"
+                    data-date="{{ record.date }}"
+                >
+
+                    <td class="record-number">
+                        {{ loop.index }}
+                    </td>
+
+                    <td>
+                        <div class="date-cell">
+                            <strong>{{ record.date }}</strong>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="weather-value temperature-value">
+                            🌡 {{ record.temperature }}°C
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="weather-value humidity-value">
+                            💧 {{ record.humidity }}%
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="weather-value rainfall-value">
+                            🌧 {{ record.rainfall }} mm
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="weather-value wind-value">
+                            💨 {{ record.wind_speed }} km/h
+                        </span>
+                    </td>
+
+                    <td>
+
+                        {% if record.rainfall > 10 %}
+
+                            <span class="weather-status rainy">
+                                Rainy
+
+                            </span>
+
+                        {% elif record.temperature >= 35 %}
+
+                            <span class="weather-status hot">
+                                Hot
+
+                            </span>
+
+                        {% elif record.temperature < 30 %}
+
+                            <span class="weather-status cool">
+                                Cool
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="weather-status normal">
+                                Normal
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <!-- EMPTY STATE -->
+
+    <div class="history-empty">
+
+        <div class="empty-icon">
+            ☁️
+        </div>
+
+        <h3>No Weather Records Found</h3>
+
+        <p>
+            There is currently no historical weather data available.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- DATASET INFORMATION -->
+<div class="history-info-grid">
+
+    <div class="history-info-card">
+
+        <div class="history-info-icon">
+            📊
+        </div>
+
+        <div>
+            <h3>Dataset Overview</h3>
+
+            <p>
+                The historical dataset contains recorded measurements
+                including temperature, humidity, rainfall and wind speed.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="history-info-card">
+
+        <div class="history-info-icon">
+            🔍
+        </div>
+
+        <div>
+            <h3>Data Analysis</h3>
+
+            <p>
+                Use the Weather Analysis section to visualize trends
+                and understand changes in weather conditions.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+function filterHistory() {
+
+    const searchInput =
+        document.getElementById("historySearch");
+
+    const searchValue =
+        searchInput.value.toLowerCase().trim();
+
+    const temperatureFilter =
+        document.getElementById("temperatureFilter").value;
+
+    const table =
+        document.getElementById("historyTable");
+
+    if (!table) {
+        return;
+    }
+
+    const rows =
+        table.querySelectorAll("tbody tr");
+
+    let visibleCount = 0;
+
+
+    rows.forEach(row => {
+
+        const date =
+            row.dataset.date.toLowerCase();
+
+        const temperature =
+            parseFloat(row.dataset.temperature);
+
+
+        let searchMatch =
+            date.includes(searchValue);
+
+
+        let temperatureMatch = true;
+
+
+        if (temperatureFilter === "high") {
+
+            temperatureMatch =
+                temperature >= 35;
+
+        }
+
+        else if (temperatureFilter === "medium") {
+
+            temperatureMatch =
+                temperature >= 30 &&
+                temperature <= 34;
+
+        }
+
+        else if (temperatureFilter === "low") {
+
+            temperatureMatch =
+                temperature < 30;
+
+        }
+
+
+        if (searchMatch && temperatureMatch) {
+
+            row.style.display = "";
+            visibleCount++;
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+
+    const counter =
+        document.getElementById("visibleRecords");
+
+    if (counter) {
+        counter.textContent = visibleCount;
+    }
+
+}
+
+
+function resetHistoryFilter() {
+
+    const search =
+        document.getElementById("historySearch");
+
+    const filter =
+        document.getElementById("temperatureFilter");
+
+
+    if (search) {
+        search.value = "";
+    }
+
+    if (filter) {
+        filter.value = "all";
+    }
+
+    filterHistory();
+
+}
+
+
+function downloadCSV() {
+
+    const table =
+        document.getElementById("historyTable");
+
+    if (!table) {
+        alert("No data available to download.");
+        return;
+    }
+
+
+    let csv = [];
+
+
+    const rows =
+        table.querySelectorAll("tr");
+
+
+    rows.forEach(row => {
+
+        const columns =
+            row.querySelectorAll("th, td");
+
+        const rowData = [];
+
+
+        columns.forEach(column => {
+
+            let text =
+                column.innerText
+                    .replace(/,/g, "")
+                    .replace(/\n/g, " ")
+                    .trim();
+
+            rowData.push(text);
+
+        });
+
+
+        csv.push(rowData.join(","));
+
+    });
+
+
+    const blob =
+        new Blob(
+            [csv.join("\n")],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href = url;
+    link.download = "weather_historical_data.csv";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+}
+
+</script>
+
+{% endblock %}
