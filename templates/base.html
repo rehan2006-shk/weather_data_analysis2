@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}WeatherIQ{% endblock %}</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/visualization.css') }}">      
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🌦️
+            </div>
+
+            <div>
+                <div class="brand-name">
+                    WeatherIQ
+                </div>
+
+                <div class="brand-subtitle">
+                    Weather Analytics
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <!-- MAIN MENU -->
+
+        <div class="menu-title">
+            MAIN
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/"
+               class="{% if request.path == '/' %}active{% endif %}">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="/analysis"
+               class="{% if request.path == '/analysis' %}active{% endif %}">
+                <span>▥</span>
+                Weather Analysis
+            </a>
+
+            <a href="/forecast"
+               class="{% if request.path == '/forecast' %}active{% endif %}">
+                <span>☁</span>
+                Forecast
+            </a>
+
+            <a href="/history"
+               class="{% if request.path == '/history' %}active{% endif %}">
+                <span>▣</span>
+                Historical Data
+            </a>
+
+            <a href="{{ url_for('visualization_page') }}" class="nav-item">
+               <span>📊</span>
+                <span>Data Visualization</span>
+            </a>
+
+        </nav>
+
+
+        <!-- ANALYTICS -->
+
+        <div class="menu-title system-title">
+            ANALYTICS
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="#">
+                <span>◈</span>
+                Data Visualization
+            </a>
+
+            <a href="#">
+                <span>⇄</span>
+                City Comparison
+            </a>
+
+            <a href="#">
+                <span>↥</span>
+                Upload Dataset
+            </a>
+
+            <a href="#">
+                <span>⌁</span>
+                AI Insights
+            </a>
+
+            <a href="#">
+                <span>▤</span>
+                Reports
+            </a>
+
+        </nav>
+
+
+        <!-- SYSTEM -->
+
+        <div class="menu-title system-title">
+            SYSTEM
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/about"
+               class="{% if request.path == '/about' %}active{% endif %}">
+                <span>ⓘ</span>
+                About System
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <div class="latest-card">
+
+                <div class="latest-label">
+                    SYSTEM STATUS
+                </div>
+
+                <div class="latest-value">
+                    Online
+                </div>
+
+                <div class="latest-text">
+                    Weather data available
+                </div>
+
+            </div>
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+            <div class="version">
+                WeatherIQ v2.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN AREA ================= -->
+
+    <main class="main-area">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <div class="search-wrapper">
+
+                    <span class="search-icon">
+                        ⌕
+                    </span>
+
+                    <form action="/" method="GET">
+
+                        <input
+                            type="text"
+                            name="city"
+                            placeholder="Search city..."
+                            autocomplete="off"
+                        >
+
+                        <button type="submit">
+                            Search
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="notification">
+                    ♢
+                </div>
+
+                <div class="profile">
+                    W
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="page-content">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <span>
+                © 2026 WeatherIQ
+            </span>
+
+            <span>
+                Professional Weather Analysis & Monitoring System
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+{% block scripts %}
+
+{% endblock %}
+
+</body>
+</html>
+
+<a href="/visualization">
+    <span>◈</span>
+    Data Visualization
+</a>
+
+<a href="/comparison">
+    <span>⇄</span>
+    City Comparison
+</a>
+
+<a href="/upload">
+    <span>↥</span>
+    Upload Dataset
+</a>
+
+<a href="/insights">
+    <span>⌁</span>
+    AI Insights
+</a>
+
+<a href="/reports">
+    <span>▤</span>
+    Reports
+</a>
