@@ -1,0 +1,686 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | WeatherIQ{% endblock %}
+
+{% block content %}
+
+<!-- ================= DASHBOARD HEADER ================= -->
+
+<div class="dashboard-header">
+
+    <div>
+        <h1 class="page-title">
+            Good Morning, Rehan 🌤️
+        </h1>
+
+        <p class="page-description">
+            Here's your weather overview and latest analysis.
+        </p>
+    </div>
+
+    <div class="dashboard-date">
+        <span>📅</span>
+        <span id="currentDate">Today</span>
+    </div>
+
+</div>
+
+
+<!-- ================= STAT CARDS ================= -->
+
+<div class="dashboard-stats">
+
+    <!-- Temperature -->
+
+    <div class="dashboard-stat-card">
+
+        <div class="dashboard-stat-top">
+            <div class="dashboard-stat-icon temperature-icon">
+                🌡️
+            </div>
+
+            <span class="dashboard-stat-status">
+                Latest
+            </span>
+        </div>
+
+        <div class="dashboard-stat-label">
+            Temperature
+        </div>
+
+        <div class="dashboard-stat-value">
+            {% if weather %}
+                {{ weather.temperature }}°C
+            {% else %}
+                --°C
+            {% endif %}
+        </div>
+
+        <div class="dashboard-stat-description">
+            Current temperature
+        </div>
+
+    </div>
+
+
+    <!-- Humidity -->
+
+    <div class="dashboard-stat-card">
+
+        <div class="dashboard-stat-top">
+            <div class="dashboard-stat-icon humidity-icon">
+                💧
+            </div>
+
+            <span class="dashboard-stat-status">
+                Current
+            </span>
+        </div>
+
+        <div class="dashboard-stat-label">
+            Humidity
+        </div>
+
+        <div class="dashboard-stat-value">
+            {% if weather %}
+                {{ weather.humidity }}%
+            {% else %}
+                --%
+            {% endif %}
+        </div>
+
+        <div class="dashboard-stat-description">
+            Moisture level
+        </div>
+
+    </div>
+
+
+    <!-- Wind -->
+
+    <div class="dashboard-stat-card">
+
+        <div class="dashboard-stat-top">
+            <div class="dashboard-stat-icon wind-icon">
+                💨
+            </div>
+
+            <span class="dashboard-stat-status">
+                Latest
+            </span>
+        </div>
+
+        <div class="dashboard-stat-label">
+            Wind Speed
+        </div>
+
+        <div class="dashboard-stat-value">
+            {% if weather %}
+                {{ weather.wind_speed }} km/h
+            {% else %}
+                -- km/h
+            {% endif %}
+        </div>
+
+        <div class="dashboard-stat-description">
+            Recorded wind speed
+        </div>
+
+    </div>
+
+
+    <!-- Records -->
+
+    <div class="dashboard-stat-card">
+
+        <div class="dashboard-stat-top">
+            <div class="dashboard-stat-icon records-icon">
+                📊
+            </div>
+
+            <span class="dashboard-stat-status">
+                Dataset
+            </span>
+        </div>
+
+        <div class="dashboard-stat-label">
+            Total Records
+        </div>
+
+        <div class="dashboard-stat-value">
+            {% if weather %}
+                {{ weather.records }}
+            {% else %}
+                0
+            {% endif %}
+        </div>
+
+        <div class="dashboard-stat-description">
+            Weather observations
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN DASHBOARD ================= -->
+
+<div class="dashboard-main-grid">
+
+
+    <!-- TEMPERATURE TREND -->
+
+    <div class="dashboard-chart-card">
+
+        <div class="dashboard-card-header">
+
+            <div>
+
+                <h2 class="dashboard-card-title">
+                    🌡 Temperature Trend
+                </h2>
+
+                <p class="dashboard-card-subtitle">
+                    Daily temperature variation
+                </p>
+
+            </div>
+
+            <a href="/analysis" class="dashboard-view-link">
+                View Analysis →
+            </a>
+
+        </div>
+
+        <div class="dashboard-chart-wrapper">
+            <canvas id="dashboardTemperatureChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <!-- TODAY'S HIGHLIGHTS -->
+
+    <div class="dashboard-highlight-card">
+
+        <div class="dashboard-card-header">
+
+            <div>
+
+                <h2 class="dashboard-card-title">
+                    Today's Highlights
+                </h2>
+
+                <p class="dashboard-card-subtitle">
+                    Key weather statistics
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="highlight-list">
+
+
+            <div class="highlight-item">
+
+                <div class="highlight-icon">
+                    🔥
+                </div>
+
+                <div class="highlight-info">
+                    <span>
+                        Maximum Temperature
+                    </span>
+
+                    <strong>
+                        {% if weather %}
+                            {{ weather.max_temperature }}°C
+                        {% else %}
+                            --°C
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="highlight-item">
+
+                <div class="highlight-icon">
+                    ❄️
+                </div>
+
+                <div class="highlight-info">
+                    <span>
+                        Minimum Temperature
+                    </span>
+
+                    <strong>
+                        {% if weather %}
+                            {{ weather.min_temperature }}°C
+                        {% else %}
+                            --°C
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="highlight-item">
+
+                <div class="highlight-icon">
+                    💧
+                </div>
+
+                <div class="highlight-info">
+                    <span>
+                        Average Humidity
+                    </span>
+
+                    <strong>
+                        {% if weather %}
+                            {{ weather.avg_humidity }}%
+                        {% else %}
+                            --%
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="highlight-item">
+
+                <div class="highlight-icon">
+                    🌧️
+                </div>
+
+                <div class="highlight-info">
+                    <span>
+                        Total Rainfall
+                    </span>
+
+                    <strong>
+                        {% if weather %}
+                            {{ weather.total_rainfall }} mm
+                        {% else %}
+                            -- mm
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="highlight-item">
+
+                <div class="highlight-icon">
+                    💨
+                </div>
+
+                <div class="highlight-info">
+                    <span>
+                        Average Wind
+                    </span>
+
+                    <strong>
+                        {% if weather %}
+                            {{ weather.avg_wind_speed }} km/h
+                        {% else %}
+                            -- km/h
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= WEATHER CONDITION ================= -->
+
+<div class="dashboard-section-header">
+
+    <div>
+
+        <h2 class="dashboard-section-title">
+            Weather Condition
+        </h2>
+
+        <p class="dashboard-section-subtitle">
+            Recent weather measurements from the dataset
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="condition-card">
+
+    <div class="condition-intro">
+
+        <div class="condition-icon">
+            🌤️
+        </div>
+
+        <div>
+
+            <h3>
+                Current Weather Data
+            </h3>
+
+            <p>
+                Latest available observation from your weather dataset.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="condition-metrics">
+
+        <div class="condition-metric">
+
+            <span class="condition-metric-label">
+                Temperature
+            </span>
+
+            <strong>
+                {% if weather %}
+                    {{ weather.temperature }}°C
+                {% else %}
+                    --°C
+                {% endif %}
+            </strong>
+
+        </div>
+
+
+        <div class="condition-metric">
+
+            <span class="condition-metric-label">
+                Humidity
+            </span>
+
+            <strong>
+                {% if weather %}
+                    {{ weather.humidity }}%
+                {% else %}
+                    --%
+                {% endif %}
+            </strong>
+
+        </div>
+
+
+        <div class="condition-metric">
+
+            <span class="condition-metric-label">
+                Rainfall
+            </span>
+
+            <strong>
+                {% if weather %}
+                    {{ weather.rainfall }} mm
+                {% else %}
+                    -- mm
+                {% endif %}
+            </strong>
+
+        </div>
+
+
+        <div class="condition-metric">
+
+            <span class="condition-metric-label">
+                Wind Speed
+            </span>
+
+            <strong>
+                {% if weather %}
+                    {{ weather.wind_speed }} km/h
+                {% else %}
+                    -- km/h
+                {% endif %}
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SUMMARY ================= -->
+
+<div class="dashboard-section-header">
+
+    <div>
+
+        <h2 class="dashboard-section-title">
+            Weather Summary
+        </h2>
+
+        <p class="dashboard-section-subtitle">
+            Overall statistics from available weather records
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="dashboard-summary-grid">
+
+    <div class="dashboard-summary-card">
+        <span>Average Temperature</span>
+        <strong>
+            {% if weather %}
+                {{ weather.avg_temperature }}°C
+            {% else %}
+                --
+            {% endif %}
+        </strong>
+    </div>
+
+
+    <div class="dashboard-summary-card">
+        <span>Average Humidity</span>
+        <strong>
+            {% if weather %}
+                {{ weather.avg_humidity }}%
+            {% else %}
+                --
+            {% endif %}
+        </strong>
+    </div>
+
+
+    <div class="dashboard-summary-card">
+        <span>Total Rainfall</span>
+        <strong>
+            {% if weather %}
+                {{ weather.total_rainfall }} mm
+            {% else %}
+                --
+            {% endif %}
+        </strong>
+    </div>
+
+
+    <div class="dashboard-summary-card">
+        <span>Average Wind</span>
+        <strong>
+            {% if weather %}
+                {{ weather.avg_wind_speed }} km/h
+            {% else %}
+                --
+            {% endif %}
+        </strong>
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+<!-- ================= DASHBOARD SCRIPT ================= -->
+
+{% block scripts %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* Current Date */
+
+    const dateElement = document.getElementById("currentDate");
+
+    if (dateElement) {
+
+        const today = new Date();
+
+        dateElement.textContent =
+            today.toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+
+    }
+
+
+    /* Chart Data */
+
+    const chartData = {
+        dates: {{ chart_data.dates | default([]) | tojson }},
+        temperature: {{ chart_data.temperature | default([]) | tojson }}
+    };
+
+
+    const canvas =
+        document.getElementById("dashboardTemperatureChart");
+
+
+    if (!canvas) {
+        return;
+    }
+
+
+    if (!chartData.dates.length) {
+        return;
+    }
+
+
+    new Chart(canvas, {
+
+        type: "line",
+
+        data: {
+
+            labels: chartData.dates,
+
+            datasets: [{
+
+                label: "Temperature",
+
+                data: chartData.temperature,
+
+                borderWidth: 3,
+
+                tension: 0.4,
+
+                fill: true,
+
+                pointRadius: 3,
+
+                pointHoverRadius: 6
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            animation: {
+                duration: 1400,
+                easing: "easeOutQuart"
+            },
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    mode: "index",
+                    intersect: false
+                }
+
+            },
+
+            interaction: {
+                mode: "index",
+                intersect: false
+            },
+
+            scales: {
+
+                x: {
+
+                    ticks: {
+                        color: "#8fa3b8",
+                        maxRotation: 0,
+                        font: {
+                            size: 10
+                        }
+                    },
+
+                    grid: {
+                        color: "rgba(255,255,255,0.04)"
+                    }
+
+                },
+
+                y: {
+
+                    ticks: {
+                        color: "#8fa3b8",
+                        font: {
+                            size: 10
+                        }
+                    },
+
+                    grid: {
+                        color: "rgba(255,255,255,0.05)"
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
