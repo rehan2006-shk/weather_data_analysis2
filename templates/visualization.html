@@ -1,0 +1,594 @@
+{% extends "base.html" %}
+
+{% block title %}Data Visualization{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+
+    <div>
+        <h1 class="page-title">Data Visualization</h1>
+
+        <p class="page-description">
+            Visualize weather patterns, trends and statistical measurements.
+        </p>
+    </div>
+
+</div>
+
+<div class="city-selector">
+    <label>Select City</label>
+
+    <select onchange="changeCity(this.value)">
+        {% for city in cities %}
+            <option value="{{ city }}"
+                {% if city == selected_city %}selected{% endif %}>
+                {{ city }}
+            </option>
+        {% endfor %}
+    </select>
+</div>
+
+
+<!-- ANALYTICS OVERVIEW -->
+
+<div class="visualization-summary">
+
+    <div class="visual-summary-card">
+        <div class="visual-summary-icon">🌡️</div>
+
+        <div>
+            <span>Temperature</span>
+            <strong>Daily Trend</strong>
+        </div>
+    </div>
+
+
+    <div class="visual-summary-card">
+        <div class="visual-summary-icon">💧</div>
+
+        <div>
+            <span>Humidity</span>
+            <strong>Daily Trend</strong>
+        </div>
+    </div>
+
+
+    <div class="visual-summary-card">
+        <div class="visual-summary-icon">🌧️</div>
+
+        <div>
+            <span>Rainfall</span>
+            <strong>Daily Analysis</strong>
+        </div>
+    </div>
+
+
+    <div class="visual-summary-card">
+        <div class="visual-summary-icon">💨</div>
+
+        <div>
+            <span>Wind Speed</span>
+            <strong>Daily Trend</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- TEMPERATURE -->
+
+<div class="section-header">
+
+    <div>
+        <div class="section-title">
+            Temperature Analysis
+        </div>
+
+        <div class="section-subtitle">
+            Daily temperature variation over the selected period
+        </div>
+    </div>
+
+</div>
+
+
+<div class="visual-chart-card">
+
+    <div class="visual-chart-header">
+
+        <div>
+            <h3>Temperature Trend</h3>
+
+            <p>
+                Temperature measurements by date
+            </p>
+        </div>
+
+        <div class="chart-unit">
+            °C
+        </div>
+
+    </div>
+
+    <div class="visual-chart-container">
+        <canvas id="visualTemperatureChart"></canvas>
+    </div>
+
+</div>
+
+
+<!-- HUMIDITY + RAINFALL -->
+
+<div class="visual-chart-grid">
+
+    <div class="visual-chart-card">
+
+        <div class="visual-chart-header">
+
+            <div>
+                <h3>Humidity Trend</h3>
+
+                <p>
+                    Daily humidity levels
+                </p>
+            </div>
+
+            <div class="chart-unit">
+                %
+            </div>
+
+        </div>
+
+        <div class="visual-chart-container small">
+            <canvas id="visualHumidityChart"></canvas>
+        </div>
+
+    </div>
+
+
+    <div class="visual-chart-card">
+
+        <div class="visual-chart-header">
+
+            <div>
+                <h3>Rainfall Analysis</h3>
+
+                <p>
+                    Daily rainfall measurements
+                </p>
+            </div>
+
+            <div class="chart-unit">
+                mm
+            </div>
+
+        </div>
+
+        <div class="visual-chart-container small">
+            <canvas id="visualRainfallChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- WIND -->
+
+<div class="section-header">
+
+    <div>
+        <div class="section-title">
+            Wind Speed Analysis
+        </div>
+
+        <div class="section-subtitle">
+            Daily wind speed variation across the dataset
+        </div>
+    </div>
+
+</div>
+
+
+<div class="visual-chart-card">
+
+    <div class="visual-chart-header">
+
+        <div>
+            <h3>Wind Speed Trend</h3>
+
+            <p>
+                Wind speed measurements by date
+            </p>
+        </div>
+
+        <div class="chart-unit">
+            km/h
+        </div>
+
+    </div>
+
+    <div class="visual-chart-container">
+        <canvas id="visualWindChart"></canvas>
+    </div>
+
+</div>
+
+
+<!-- COMBINED ANALYSIS -->
+
+<div class="section-header">
+
+    <div>
+        <div class="section-title">
+            Combined Weather Overview
+        </div>
+
+        <div class="section-subtitle">
+            Compare multiple weather parameters together
+        </div>
+    </div>
+
+</div>
+
+
+<div class="visual-chart-card">
+
+    <div class="visual-chart-header">
+
+        <div>
+            <h3>Weather Parameters Comparison</h3>
+
+            <p>
+                Combined visualization of temperature,
+                humidity, rainfall and wind speed
+            </p>
+        </div>
+
+    </div>
+
+    <div class="visual-chart-container combined">
+        <canvas id="combinedWeatherChart"></canvas>
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<!-- CHART DATA -->
+
+<script>
+
+const visualizationData = {
+    dates: [
+        "01 Aug",
+        "02 Aug",
+        "03 Aug",
+        "04 Aug",
+        "05 Aug",
+        "06 Aug",
+        "07 Aug",
+        "08 Aug",
+        "09 Aug",
+        "10 Aug",
+        "11 Aug",
+        "12 Aug",
+        "13 Aug",
+        "14 Aug",
+        "15 Aug"
+    ],
+
+    temperature: [
+        32, 34, 29, 30, 35,
+        33, 31, 36, 34, 30,
+        29, 32, 35, 37, 33
+    ],
+
+    humidity: [
+        65, 60, 80, 75, 58,
+        68, 72, 55, 63, 78,
+        82, 70, 59, 52, 66
+    ],
+
+    rainfall: [
+        0, 0, 12, 5, 0,
+        2, 4, 0, 1, 10,
+        15, 3, 0, 0, 5
+    ],
+
+    wind: [
+        12, 15, 10, 8, 18,
+        14, 11, 20, 16, 9,
+        7, 13, 19, 22, 15
+    ]
+};
+
+
+const chartOptions = {
+
+    responsive: true,
+
+    maintainAspectRatio: false,
+
+    animation: {
+        duration: 1200
+    },
+
+    plugins: {
+
+        legend: {
+            labels: {
+                color: "#a8b9ca"
+            }
+        },
+
+        tooltip: {
+            enabled: true
+        }
+
+    },
+
+    scales: {
+
+        x: {
+            ticks: {
+                color: "#71879d"
+            },
+
+            grid: {
+                color: "rgba(255,255,255,0.04)"
+            }
+        },
+
+        y: {
+            ticks: {
+                color: "#71879d"
+            },
+
+            grid: {
+                color: "rgba(255,255,255,0.05)"
+            }
+        }
+
+    }
+
+};
+
+
+/* TEMPERATURE */
+
+new Chart(
+    document.getElementById(
+        "visualTemperatureChart"
+    ),
+    {
+
+        type: "line",
+
+        data: {
+
+            labels:
+                visualizationData.dates,
+
+            datasets: [
+
+                {
+                    label: "Temperature",
+
+                    data:
+                        visualizationData.temperature,
+
+                    borderWidth: 3,
+
+                    tension: 0.4,
+
+                    fill: true
+                }
+
+            ]
+
+        },
+
+        options: chartOptions
+
+    }
+);
+
+
+/* HUMIDITY */
+
+new Chart(
+    document.getElementById(
+        "visualHumidityChart"
+    ),
+    {
+
+        type: "line",
+
+        data: {
+
+            labels:
+                visualizationData.dates,
+
+            datasets: [
+
+                {
+                    label: "Humidity",
+
+                    data:
+                        visualizationData.humidity,
+
+                    borderWidth: 3,
+
+                    tension: 0.4,
+
+                    fill: true
+                }
+
+            ]
+
+        },
+
+        options: chartOptions
+
+    }
+);
+
+
+/* RAINFALL */
+
+new Chart(
+    document.getElementById(
+        "visualRainfallChart"
+    ),
+    {
+
+        type: "bar",
+
+        data: {
+
+            labels:
+                visualizationData.dates,
+
+            datasets: [
+
+                {
+                    label: "Rainfall",
+
+                    data:
+                        visualizationData.rainfall,
+
+                    borderWidth: 1,
+
+                    borderRadius: 5
+                }
+
+            ]
+
+        },
+
+        options: chartOptions
+
+    }
+);
+
+
+/* WIND */
+
+new Chart(
+    document.getElementById(
+        "visualWindChart"
+    ),
+    {
+
+        type: "line",
+
+        data: {
+
+            labels:
+                visualizationData.dates,
+
+            datasets: [
+
+                {
+                    label: "Wind Speed",
+
+                    data:
+                        visualizationData.wind,
+
+                    borderWidth: 3,
+
+                    tension: 0.4,
+
+                    fill: true
+                }
+
+            ]
+
+        },
+
+        options: chartOptions
+
+    }
+);
+
+
+/* COMBINED */
+
+new Chart(
+    document.getElementById(
+        "combinedWeatherChart"
+    ),
+    {
+
+        type: "line",
+
+        data: {
+
+            labels:
+                visualizationData.dates,
+
+            datasets: [
+
+                {
+                    label: "Temperature",
+
+                    data:
+                        visualizationData.temperature,
+
+                    borderWidth: 2,
+
+                    tension: 0.35
+                },
+
+                {
+                    label: "Humidity",
+
+                    data:
+                        visualizationData.humidity,
+
+                    borderWidth: 2,
+
+                    tension: 0.35
+                },
+
+                {
+                    label: "Rainfall",
+
+                    data:
+                        visualizationData.rainfall,
+
+                    borderWidth: 2,
+
+                    tension: 0.35
+                },
+
+                {
+                    label: "Wind Speed",
+
+                    data:
+                        visualizationData.wind,
+
+                    borderWidth: 2,
+
+                    tension: 0.35
+                }
+
+            ]
+
+        },
+
+        options: chartOptions
+
+    }
+);
+
+</script>
+
+{% endblock %}
