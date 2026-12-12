@@ -1,0 +1,242 @@
+/* =========================================
+   WEATHERIQ - DATA VISUALIZATION
+   ========================================= */
+
+.visualization-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.visual-summary-card {
+    background: #111a24;
+    border: 1px solid #1d2a38;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.25s ease;
+}
+
+.visual-summary-card:hover {
+    transform: translateY(-3px);
+    border-color: #304356;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.visual-summary-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #182534;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.visual-summary-card span {
+    display: block;
+    color: #71879d;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.visual-summary-card strong {
+    display: block;
+    color: #e8f0f7;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   SECTION HEADERS
+   ========================================= */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 15px;
+}
+
+.section-title {
+    color: #e9f1f7;
+    font-size: 19px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.section-subtitle {
+    color: #71879d;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   CHART CARDS
+   ========================================= */
+
+.visual-chart-card {
+    background: #111a24;
+    border: 1px solid #1d2a38;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.visual-chart-card:hover {
+    border-color: #2a3c4e;
+}
+
+.visual-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.visual-chart-header h3 {
+    margin: 0 0 5px;
+    color: #e8f0f7;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.visual-chart-header p {
+    margin: 0;
+    color: #71879d;
+    font-size: 12px;
+}
+
+.chart-unit {
+    background: #182534;
+    border: 1px solid #253647;
+    color: #9eb2c5;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   CHART CONTAINERS
+   ========================================= */
+
+.visual-chart-container {
+    position: relative;
+    height: 330px;
+    width: 100%;
+}
+
+.visual-chart-container.small {
+    height: 280px;
+}
+
+.visual-chart-container.combined {
+    height: 350px;
+}
+
+
+/* =========================================
+   TWO COLUMN CHART GRID
+   ========================================= */
+
+.visual-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.visual-chart-grid .visual-chart-card {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   CANVAS
+   ========================================= */
+
+.visual-chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+   ========================================= */
+
+@media (max-width: 1100px) {
+
+    .visualization-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .visual-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .visualization-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .visual-summary-card {
+        padding: 16px;
+    }
+
+    .section-header {
+        margin-top: 25px;
+    }
+
+    .section-title {
+        font-size: 17px;
+    }
+
+    .section-subtitle {
+        font-size: 12px;
+    }
+
+    .visual-chart-card {
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    .visual-chart-header {
+        gap: 10px;
+    }
+
+    .visual-chart-header h3 {
+        font-size: 14px;
+    }
+
+    .visual-chart-header p {
+        font-size: 11px;
+    }
+
+    .visual-chart-container {
+        height: 260px;
+    }
+
+    .visual-chart-container.small {
+        height: 230px;
+    }
+
+    .visual-chart-container.combined {
+        height: 280px;
+    }
+}
